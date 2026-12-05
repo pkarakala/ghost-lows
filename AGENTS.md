@@ -1,6 +1,6 @@
 # AGENTS.md
 
-The project rules for any AI agent, whatever the tool; `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` only point here. People start at the [README](README.md). Full rules: [ENGINEERING.md](docs/reference/ENGINEERING.md).
+Start at the [README](README.md) for the study and the [engineering reference](docs/reference/ENGINEERING.md) for implementation rules. `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` point here.
 
 ## Map
 
@@ -31,11 +31,11 @@ README, SUMMARY, results Summary, RESEARCH §2–3 and §6, BENCHMARK, DECISIONS
 
 | Question | Table |
 |---|---|
-| How much is compression? | [RQ1](results/README.md#rq1-cgm-only-alarms-as-compression-nights-increase-default-mix), by cause |
-| Do trend alarms suffer more? | [H1](results/README.md#h1-trend-versus-threshold-alarms-as-compression-nights-increase) |
+| How many false alarms are attributed to compression? | [RQ1](results/README.md#rq1-cgm-only-alarms-as-compression-nights-increase-default-mix), by cause |
+| How do trend and threshold alarm rates change? | [H1](results/README.md#h1-trend-versus-threshold-alarms-as-compression-nights-increase) |
 | Does insulin and carb context help? | [H2](results/README.md#h2-what-insulin-and-carb-context-adds-compression-false-alarms-cgm--time--iobcob--cgm--time) |
 | Does a Kalman filter do better? | [RQ3](results/README.md#rq3-exploratory-a-kalman-filter-with-an-explicit-compressed-state) |
-| Does it hold on real data? | [Real data](results/README.md#real-data) |
+| What do recorded CGM traces with injected faults show? | [Real data](results/README.md#real-data) |
 | What changed after pre-registration? | [Amendments](docs/reference/DECISIONS.md#amendments) |
 | What are the limits? | [RESEARCH §6](docs/reference/RESEARCH.md#6-known-limitations-to-state-up-front) |
 

@@ -1,6 +1,6 @@
 # Contributing
 
-How to set up, test and extend Ghost Lows. Every change follows the [hard rules](AGENTS.md#hard-rules). Details are in [ENGINEERING.md](docs/reference/ENGINEERING.md).
+Start with the [project rules](AGENTS.md#hard-rules). The [engineering reference](docs/reference/ENGINEERING.md) specifies the implementation and tests.
 
 ## Setup
 
@@ -42,11 +42,11 @@ A plug-in alarm changes no published number. Subclass `ghostlows.alarms.BaseAlar
 uv run ghostlows score --alarm examples/custom_alarm.py:FallingBelow70 --config experiments/configs/smoke.yaml
 ```
 
-It needs a causality test (hard rule 4), a known-answer test and a marker on every value. To make it a benchmark alarm, see [ENGINEERING.md](docs/reference/ENGINEERING.md#add-an-alarm).
+Test that future readings cannot change past scores (hard rule 4). Add a known-answer test and mark literature values and assumptions in the code. For registration and the urgent-low floor test, see [Add an alarm](docs/reference/ENGINEERING.md#add-an-alarm).
 
 ## Add a fault
 
-A fault changes only the observed glucose, never the truth (hard rule 6). Leave it out of the default `FaultConfig.enabled` unless an amendment adds it: enabling it changes every number. Where the code goes, and the four required tests: [ENGINEERING.md](docs/reference/ENGINEERING.md#add-a-fault).
+A fault changes only the observed glucose (hard rule 6). Adding it to the default `FaultConfig.enabled` changes the benchmark and requires an amendment. The [fault specification for contributors](docs/reference/ENGINEERING.md#add-a-fault) lists the implementation steps and four required tests.
 
 ## Change a result, a metric or the operating point
 
@@ -61,7 +61,7 @@ Hard rule 11: amend before computing.
 
 For literature checkers and clinicians; no code needed. No step waits for a clinician (A21). [`docs/CLINICAL_REVIEW.md`](docs/CLINICAL_REVIEW.md) lists each clinical claim the code depends on (CR1–CR17), with its source.
 
-1. Pick an item. Check it against the cited source or your clinical experience. A literature check closes any item; for a **Judgment** item it also confirms the stated anchor and sensitivity. A clinician's review is welcome and optional.
+1. Check the cited source. For a **Judgment** item, check its stated anchor and sensitivity range. The literature check closes the item. A clinician may also record a separate, optional review.
 2. Open a [**Clinical correction** issue](https://github.com/pkarakala/ghost-lows/issues/new/choose). Give the CR id, whether you checked the literature or reviewed as a clinician (with your role), your verdict (agree, disagree or unsure), your evidence and, if you disagree, the value or wording you would use.
 3. A maintainer records your sign-off with the date, or changes the spec and the code. `grep -rn "CLINICAL-REVIEW: CR<n>" src app scripts experiments` shows the code affected. A change that moves a number goes through an amendment first.
 
