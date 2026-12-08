@@ -1,12 +1,12 @@
 # Results on one page
 
-For clinicians. Every result is simulated: 30 virtual patients, not people with diabetes.
+For clinicians. The primary analysis used 30 virtual patients. A separate analysis used recorded glucose traces with simulated compression.
 
 ## What we asked
 
-Continuous glucose monitors (CGMs, under-skin glucose sensors) can show false lows. The best-known cause is pressure on the sensor during sleep, a "compression low". We asked how many false low alarms compression causes, whether some alarm designs suffer more, and whether insulin and carb records help an alarm ignore compression.
+Pressure on a continuous glucose monitor (CGM) during sleep can produce a low reading, called a compression low. We asked how much compression adds to the false alarm rate, which alarms are most affected, and whether insulin and carbohydrate records reduce that rate. [Sleeping-position study](https://doi.org/10.1177/193229681300700408).
 
-Each virtual patient was simulated for 14 days, 5 times. Sensor faults were added to the simulated sensor, never to the true glucose, so every false alarm has a known cause. Brackets give 95% confidence intervals (CI, the plausible range).
+We simulated each virtual patient for 14 days, 5 times. We added faults to the sensor readings and kept the simulated glucose trace as the reference. Parentheses give 95% confidence intervals across virtual patients.
 
 ## Where false alarms come from
 
@@ -16,31 +16,31 @@ Each virtual patient was simulated for 14 days, 5 times. Sensor faults were adde
 
 ## The three basic alarms, with a compression low every night
 
-| Alarm | False alarms per day | Of which compression | Severe lows caught | Warning before a severe low, min; missed |
+| Alarm | False alarms per day | Attributed to compression per day | Severe lows caught | Median warning for caught lows (min) and share missed |
 |---|---|---|---|---|
 | Floor only (55 mg/dL or below) | 0.21 (0.17–0.24) | 0.10 (0.08–0.12) | 36% (28%–44%) | -9 (-11 to -7); missed 64% |
 | Threshold (below 70 mg/dL) | 1.36 (1.14–1.61) | 0.25 (0.21–0.30) | 86% (80%–91%) | 3 (1 to 5); missed 14% |
-| Trend (predicts 55 in 20 min) | 1.54 (1.33–1.77) | 0.33 (0.31–0.37) | 90% (85%–93%) | 7 (3 to 16); missed 10% |
+| Trend (predicts glucose below 55 mg/dL in 20 min) | 1.54 (1.33–1.77) | 0.33 (0.31–0.37) | 90% (85%–93%) | 7 (3 to 16); missed 10% |
 
-A severe low is glucose below 54 mg/dL for 15 minutes. A negative warning means the alarm typically fired after the low began.
+Here, “severe low” refers to a level 2 event: simulated glucose below 54 mg/dL for 15 minutes. Negative warning time means the alarm fired after onset.
 
 ## What we found
 
-- **Compression is a minor cause.** Even with a compression low every night, it was credited with about 22% of the trend alarm's false alarms, and caused about 18% (against the same runs without compression).
-- **Trend alarms suffer a little more.** From no compressed nights to all, trend alarms gained 0.09 (0.07–0.11) more false alarms per day than threshold alarms: about one extra every 12 days.
-- **Insulin and carb records did not help enough.** The bar, set in advance, was a 25% cut in compression false alarms. None met it; the best was gradient boosting on the standard mix, 0.82 (0.75–0.90), inconclusive.
-- **Fewer compression alarms cost severe lows** (post hoc: decided after the main results). Published detectors removed compression alarms only by missing severe lows. The first clear cut, by the Baysal 2014 detector, to 0.89 (0.80–0.98) times as many, missed 11 more of 249. Compared at the same sensitivity, matched after the fact, none gave fewer false alarms than simply making the trend alarm less sensitive (19 of 60 planned comparisons were possible).
-- **A model-based filter did no better (exploratory).** A Kalman filter (a sensor-tracking model) with a "compressed" state raised about as many false alarms as the best learned alarm, 0.94 (0.81–1.09), and as itself without that state, 1.00 (0.84–1.20). With the switching between states corrected (A18), its earlier advantage over the learned alarm, 0.88 (0.80–0.98), is gone.
-- **Real data could not settle the insulin and carb question.** On real overnight records with injected compression, every confidence interval included no effect.
+- **Attribution and added alarms.** An active compression artifact accounted for about 22% of the trend alarm’s false alarms under the attribution rule. Some would have occurred anyway. Comparing the same runs with and without compression put the added share at about 18%.
+- **Trend versus threshold.** Moving from no compressed nights to compression every night added 0.09 (0.07–0.11) more false alarms per day to the trend alarm than to the threshold alarm, about one extra every 12 days.
+- **Insulin and carbohydrate records.** No alarm met the pre-registered 25% reduction in compression false alarms. The lowest rate ratio (with records divided by without) was 0.82 (0.75–0.90) for gradient boosting on the standard mix. That comparison was inconclusive.
+- **Compression detectors (post hoc).** Published detectors reduced compression false alarms only at the cost of missing severe lows. At the first clear reduction for the Baysal 2014 detector, the rate ratio against its original setting was 0.89 (0.80–0.98) and the alarm missed 11 more of 249 severe lows. A gate is a detector that can suppress the trend alarm. No published gate gave fewer total false alarms than the retuned trend alarm at any estimable point; the isolation-forest and Baysal gates gave more at most (6 of 8 and 2 of 3). Comparisons are at matched held-out sensitivity (an oracle, not a deployable operating point), cover 19 of 60 planned points, are uncorrected for multiplicity and say nothing about the standard mix. The matched-filter gate could not be compared.
+- **Kalman filter (exploratory).** A filter that modelled compression as a separate sensor state had a false alarm rate ratio of 0.94 (0.81–1.09) against the best learned alarm and 1.00 (0.84–1.20) against the filter without that state. Both intervals include equal rates. The earlier estimate against the learned alarm was 0.88 (0.80–0.98), before the correction to state switching (A18).
+- **Recorded glucose traces.** On overnight records with injected compression, each confidence interval for the effect of adding insulin and carbohydrate records included no effect.
 
 ## What this does and does not mean
 
-These results describe a simulator, not patients. Simulated lows are its weakest part, because the model lacks the body's own defence against lows. No clinician has reviewed the thresholds or the cost of a missed low; they are literature-anchored assumptions, not clinically validated ([CLINICAL_REVIEW.md](CLINICAL_REVIEW.md)). The H2 null holds for a smallest effect of interest of about 20% or more, not for 10%.
+These results describe a simulator, not patients. Simulated lows are its weakest part, because the model lacks the body's own defence against lows. No clinician has reviewed the thresholds or the cost of a missed low; they are literature-anchored assumptions, not clinically validated ([CLINICAL_REVIEW.md](CLINICAL_REVIEW.md)). In a post hoc analysis of the default mix, the H2 conclusion held for a minimum benefit of about 20% or more. At a 10% threshold the interpretation changed.
 
 Simulation research by undergraduate students. Not medical advice. **Not a medical device. Not for treatment decisions.** If a reading looks wrong, confirm with a fingerstick and follow your care team's advice.
 
 ## Next
 
-- [Claims for a clinician to check](CLINICAL_REVIEW.md)
+- [Clinical assumptions and literature sign-offs](CLINICAL_REVIEW.md)
 - [Every limitation](reference/RESEARCH.md#6-known-limitations-to-state-up-front)
 - [Every result](../results/README.md)

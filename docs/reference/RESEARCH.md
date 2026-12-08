@@ -76,6 +76,8 @@ Compression-low detection itself is established (above), and detecting it from C
 
 **Out of scope for now:** prospective data collection, any change to real device alarms, clinical claims, and the literature write-up (to be done separately after fact-checking).
 
+For the current rerun, see the [results summary](../../results/README.md#summary) and the [compression-model amendments](DECISIONS.md#amendments). The limitations below retain the gate count and full-text review status recorded at the time.
+
 ## 6. Known limitations to state up front
 
 - **No clinician reviewed the clinical judgments the benchmark depends on** (A20, A21): the cost of a missed level 2 low against false alarms behind the operating point (CR9), the smallest meaningful context effect, RR = 0.75 (CR16), the virtual patients' treatment rule (CR17) and the upload report's flag rule and wording (CR12). They were set by the authors from the literature and are stated as literature-anchored assumptions, not clinically validated. The literature checks in CLINICAL_REVIEW.md are by a pre-medical student, not a clinician. The H2 null depends on CR16: post hoc, it holds on the default mix for any SESOI of 20% or more; at 10%, `trend` is a meaningful reduction at 4 of 5 PISA levels (`results/tables/sesoi_sensitivity.csv`). No gate reaches a meaningful reduction at any marked point of the trade-off curves.

@@ -18,5 +18,5 @@ The [upload report](https://pkarakala.github.io/ghost-lows/) reads a Dexcom Clar
 ## Regulatory context (not legal advice)
 
 - HIPAA covers healthcare providers, plans and their business associates; a public research tool generally is not one, but the FTC Health Breach Notification Rule (expanded in 2024 to health apps) and state laws such as Washington's My Health My Data Act can apply to apps that collect health data. Browser-only processing avoids collecting it.
-- Software that analyses CGM data to drive treatment decisions can be a medical device under FDA rules. Keeping the tool retrospective, informational and clearly disclaimed keeps it out of that role. Ask a faculty adviser before any change in scope.
-- Low-alarm gating with insulin and carb context is patented for products [US 11,406,331; US 9,119,528; US 10,231,659; US 2024/0139415]. The tool does not gate alarms. Consult the university tech-transfer office before any commercial or clinical use.
+- Software that analyses CGM data to drive treatment decisions can be a medical device under FDA rules. The project limits the report to retrospective annotation. Its wording does not establish a regulatory classification. Ask a faculty adviser before any change in scope.
+- The source register lists patent documents concerning low-alarm gating with insulin and carbohydrate context [US 11,406,331; US 9,119,528; US 10,231,659; US 2024/0139415]. The tool does not gate alarms. Consult the university tech-transfer office before any commercial or clinical use.
